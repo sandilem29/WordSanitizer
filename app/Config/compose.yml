@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  mssql-server:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql_server_container
+    restart: unless-stopped
+    ports:
+      - "1433:1433"
+    environment:
+      # This is the System Administrator (SA) password. It must meet complexity requirements.
+      SA_PASSWORD: "YourStrongPassword123!"
+      # This variable confirms your acceptance of the license terms.
+      ACCEPT_EULA: "Y"
+      # Optional: To create an additional, non-SA user at startup
+      MSSQL_ADDITIONAL_USER: "TestUser"
+      MSSQL_ADDITIONAL_USER_PASSWORD: "AnotherStrongPassword456#"
+    volumes:
+      # Optional: Persist data to the host machine to prevent data loss when the container stops/is removed
+      - sql_server_data:/var/opt/mssql
+volumes:
+  sql_server_data:
+    driver: local
